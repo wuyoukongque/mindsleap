@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import AIClubHero from "@/components/services/AIClubHero";
+import ClubTestimonials from "@/components/services/ClubTestimonials";
 import { getAllPosts } from "@/lib/posts";
 
 type Props = {
@@ -22,8 +23,6 @@ const content = {
     aboutTitle: "关于 MindsLeap 企业家 AI 俱乐部",
     aboutDescription:
       "MindsLeap 企业家 AI 俱乐部是一个专注于 AI 转型的高端企业家社群。我们相信，在 AI 时代，企业家之间的深度交流与资源共享是实现成功转型的关键。通过邀请硅谷 AI 专家闭门交流、前沿科技企业参访、企业 AI 应用分享和工作坊，以及会员之间的交流共创，我们为会员打造一个极致坦诚、持续进化、共创共赢且具有全球连接的多元社区。从广州、杭州的微研学与闭门交流，到北京智谱 AI、飞书参访，再到苏州具身智能企业参访，我们把产业现场、趋势判断和 AI 工作流实践连接起来，帮助企业家找到适合自身业务的下一步。",
-    recentEventDescription:
-      "作为俱乐部系列活动之一，2026 年 11 月 8 日，MindsLeap 心智悦动、Founders Space 与腾讯 WorkBuddy 在上海盛大天地源创谷联合举办 AI 原生创新与增长私享会，200 多位企业家参与。Steve Hoffman、林键与王林 Lincoln 从硅谷 AI 商机、Agent 实践与企业 AI 转型出发，让全球趋势与本土业务问题形成更具体的连接。",
     activitiesTitle: "活动形式",
     activities: [
       {
@@ -89,8 +88,6 @@ const content = {
     aboutTitle: "About the MindsLeap Founders AI Club",
     aboutDescription:
       "The MindsLeap Founders AI Club is a premium entrepreneur community focused on AI transformation. We believe that deep exchange and resource sharing among entrepreneurs is the key to successful transformation in the AI era. Through expert discussions, company visits, AI workshops and peer co-creation, we create a platform for candid, practical learning. From study tours and closed-door exchanges in Guangzhou and Hangzhou to visits to Zhipu AI and Feishu in Beijing, and embodied AI companies in Suzhou, we connect industry experience, emerging trends and AI workflow practice to help entrepreneurs identify a next step for their own businesses.",
-    recentEventDescription:
-      "As part of the Club's event series, MindsLeap, Founders Space and Tencent WorkBuddy jointly hosted the AI-Native Innovation and Growth Forum at 盛大天地源创谷 in Shanghai on November 8, 2026, bringing together more than 200 entrepreneurs. Steve Hoffman, Lin Jian and Lincoln Wang connected Silicon Valley AI opportunities, agent practice and enterprise AI transformation with practical business questions.",
     activitiesTitle: "Activity Formats",
     activities: [
       {
@@ -175,7 +172,7 @@ export default async function AIClubPage({ params }: Props) {
       <AIClubHero />
 
       {/* About Section */}
-      <section className="py-16 md:py-24">
+      <section id="club-introduction" className="scroll-mt-24 py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-4xl">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">
             {c.aboutTitle}
@@ -183,10 +180,8 @@ export default async function AIClubPage({ params }: Props) {
           <p className="text-lg text-gray-600 leading-relaxed">
             {c.aboutDescription}
           </p>
-          <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-            {c.recentEventDescription}
-          </p>
         </div>
+        <ClubTestimonials locale={locale} />
       </section>
 
       {/* Activities Section */}
